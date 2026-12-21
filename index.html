@@ -1099,17 +1099,24 @@
       </div>
       <p class="sec-note">Um projeto que está nascendo: as ferramentas e materiais que a gente usa e aprova em obra, à venda para profissionais e condomínios.</p>
     </div>
-    <form action="https://formsubmit.co/zenoengenharia@gmail.com" method="POST" class="social-strip reveal" style="margin-top:0;display:block;">
+    <form id="loja-form" class="social-strip reveal" style="margin-top:0;display:block;">
       <p style="margin-bottom:14px;"><strong>Loja em preparação.</strong> Deixe seu e-mail e a gente te avisa quando abrir — sem spam, só o lançamento.</p>
-      <input type="hidden" name="_subject" value="Loja Zeno — quero ser avisado no lançamento">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none">
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <input type="email" name="email" required placeholder="Seu melhor e-mail" style="flex:1;min-width:240px;padding:13px 16px;border:1px solid rgba(10,30,58,.25);font-size:1rem;">
-        <button type="submit" class="btn btn-primary" style="cursor:pointer;">Enviar</button>
+        <input type="email" id="loja-email" name="email" required placeholder="Seu melhor e-mail" style="flex:1;min-width:240px;padding:13px 16px;border:1px solid rgba(10,30,58,.25);font-size:1rem;">
+        <button type="submit" class="btn btn-primary" style="cursor:pointer;">Quero ser avisado</button>
       </div>
-      <p style="margin-top:10px;font-size:.82rem;color:#4A5568;">Ao enviar, seu e-mail chega direto na caixa da Construtora Zeno.</p>
+      <p style="margin-top:10px;font-size:.82rem;color:#4A5568;">Ao enviar, abre o WhatsApp da Construtora Zeno com a mensagem pronta — é só apertar enviar por lá.</p>
+      <noscript><p style="margin-top:10px;font-size:.82rem;"><a href="https://wa.me/5598981085582?text=Ol%C3%A1!%20Quero%20ser%20avisado%20quando%20a%20Loja%20Zeno%20de%20Ferramentas%20abrir.">Prefere direto no WhatsApp? Toque aqui.</a></p></noscript>
     </form>
+    <script>
+      document.getElementById('loja-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('loja-email').value.trim();
+        if (!email) return;
+        var texto = 'Olá! Quero ser avisado quando a Loja Zeno de Ferramentas abrir. Meu e-mail é ' + email + '.';
+        window.open('https://wa.me/5598981085582?text=' + encodeURIComponent(texto), '_blank');
+      });
+    </script>
   </div>
 </section>
 <section class="section section-paper" id="contato">
